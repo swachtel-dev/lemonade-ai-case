@@ -19,6 +19,8 @@
     --red-border: #ef4444;
     --green-light: #f0fdf4;
     --green-border: #22c55e;
+    --purple-light: #f5f3ff;
+    --purple-border: #8b5cf6;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -163,6 +165,11 @@
     background: var(--green-light);
   }
 
+  .callout.example {
+    border-left-color: var(--purple-border);
+    background: var(--purple-light);
+  }
+
   .callout strong { display: block; margin-bottom: 0.25rem; }
 
   /* Tables */
@@ -208,6 +215,47 @@
     padding: 0.5rem 0.8rem;
     border-top: 1px solid var(--border);
     font-style: italic;
+  }
+
+  /* Expandable definitions */
+  .def {
+    display: inline;
+  }
+
+  .def summary {
+    display: inline;
+    color: var(--accent);
+    cursor: pointer;
+    border-bottom: 1px dashed var(--accent);
+    font-weight: inherit;
+    font-size: inherit;
+  }
+
+  .def summary:hover {
+    color: #1d4ed8;
+    border-bottom-color: #1d4ed8;
+  }
+
+  .def summary::marker,
+  .def summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .def .def-body {
+    display: block;
+    background: var(--accent-light);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.6rem 0.8rem;
+    margin: 0.4rem 0 0.6rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text);
+  }
+
+  /* Table-cell definitions */
+  td .def .def-body {
+    margin-top: 0.4rem;
   }
 
   /* Lists */
@@ -258,71 +306,142 @@
 <nav>
   <div class="nav-label">Exhibits</div>
   <ol>
-    <li><a href="#exhibit-1">The Company: An AI-First Insurer</a></li>
-    <li><a href="#exhibit-2">The Technology: AI Maya and AI Jim</a></li>
-    <li><a href="#exhibit-3">The Numbers: Financial Performance</a></li>
-    <li><a href="#exhibit-4">The Controversy: Non-Verbal Cues</a></li>
-    <li><a href="#exhibit-5">Data for Your Analysis</a></li>
+    <li><a href="#exhibit-1">How Insurance Works</a></li>
+    <li><a href="#exhibit-2">The Company: An AI-First Insurer</a></li>
+    <li><a href="#exhibit-3">How Machine Learning Changes Insurance</a></li>
+    <li><a href="#exhibit-4">The Numbers: Financial Performance</a></li>
+    <li><a href="#exhibit-5">The Risks: When Algorithms Make Decisions</a></li>
+    <li><a href="#exhibit-6">Data for Your Analysis</a></li>
   </ol>
 </nav>
 
-<!-- EXHIBIT 1 -->
+<!-- EXHIBIT 1: HOW INSURANCE WORKS -->
 <section class="exhibit" id="exhibit-1">
   <div class="exhibit-label">Exhibit 1</div>
+  <h2>How Insurance Works</h2>
+
+  <p>Before analyzing how AI is changing insurance, you need to understand the business it is changing. Insurance is one of the oldest financial products in the world, and its core logic has barely changed in centuries.</p>
+
+  <h3>The Basic Idea: Risk Pooling</h3>
+
+  <p>Insurance works because bad things happen to individuals unpredictably, but to large groups predictably. You do not know whether your apartment will flood this year, but an insurer covering 100,000 apartments can estimate with reasonable accuracy that about 200 of them will. By collecting a small payment from everyone, the insurer builds a pool large enough to cover the few who actually suffer a loss.</p>
+
+  <div class="callout example">
+    <strong>Example: Renters Insurance</strong>
+    You rent an apartment in Brooklyn. Your belongings are worth about $15,000. You pay Lemonade $10 per month ($120/year) for a policy that will reimburse you up to $15,000 if your things are stolen, damaged in a fire, or destroyed by water damage. Most years, nothing happens and you pay $120 for peace of mind. But if a pipe bursts and ruins your laptop, clothes, and furniture, you file a claim and Lemonade pays you back, funded by the premiums collected from thousands of other renters whose apartments were fine that year.
+  </div>
+
+  <h3>Key Terms</h3>
+
+  <p>Insurance has its own vocabulary. Here are the terms that matter for this case:</p>
+
+  <ul>
+    <li><strong>Premium:</strong> The regular payment you make to maintain coverage. Think of it as the price of the insurance product. Lemonade's average renters insurance premium is about $10-15/month.</li>
+    <li><strong>Claim:</strong> A formal request for payment after something goes wrong. You are asking the insurer to hold up its end of the deal.</li>
+    <li><strong>Policyholder:</strong> The person who bought the insurance. That is you.</li>
+    <li><strong>Underwriting:</strong> The process of deciding whether to insure someone and at what price. An underwriter evaluates how risky you are. Do you live in a flood zone? Have you filed claims before? Is your building old and fire-prone?</li>
+    <li><strong>Adjuster:</strong> The person (or, at Lemonade, the algorithm) who investigates a claim and decides how much to pay. When you report that a pipe burst, someone has to verify it happened, assess the damage, and calculate a payout.</li>
+    <li><strong>Deductible:</strong> The amount you pay out of pocket before insurance kicks in. If you have a $500 deductible and suffer $3,000 in damage, the insurer pays $2,500.</li>
+  </ul>
+
+  <h3>The Adversarial Problem</h3>
+
+  <p>Here is the fundamental tension that defines the traditional insurance business: <strong>every dollar an insurer pays in claims is a dollar less in profit.</strong></p>
+
+  <p>In most industries, the seller delivers the product when the customer pays. Insurance is different. You pay your premium up front, and the insurer promises to pay you later, if something goes wrong. The insurer collects money now and hopes to pay out less than it collected.</p>
+
+  <p>This creates an adversarial relationship. When you file a claim, your interests and the insurer's interests are directly opposed. You want the full payout. The insurer wants to minimize what it pays. Traditional insurers have entire departments of adjusters whose job is to scrutinize claims, negotiate lower payouts, and identify fraud. This is not because insurers are villains. It is because their profit model requires it.</p>
+
+  <div class="callout example">
+    <strong>Example: A Denied Claim</strong>
+    Your laptop is stolen from a coffee shop. You file a claim with your renters insurance. The adjuster asks: Was the laptop in plain sight? Did you leave it unattended? For how long? Was the coffee shop in the area covered by your policy? Traditional insurers have an incentive to find reasons to deny or reduce your claim, because paying you means less profit. The process often takes weeks, involves paperwork, and can feel adversarial because it is.
+  </div>
+
+  <p>This adversarial model also shapes how insurers think about technology. Every technological improvement is evaluated, at least in part, by whether it helps the insurer pay fewer claims or collect more premiums. Keep this framing in mind as you read about how Lemonade tries to do something different.</p>
+</section>
+
+<!-- EXHIBIT 2: THE COMPANY -->
+<section class="exhibit" id="exhibit-2">
+  <div class="exhibit-label">Exhibit 2</div>
   <h2>The Company: An AI-First Insurer</h2>
 
-  <p>Lemonade, Inc. (NYSE: LMND) was founded in 2015 by Daniel Schreiber and Shai Wininger with a premise that traditional insurance was broken. Incumbents like State Farm and Allstate had been operating on essentially the same model for decades: human agents selling policies, human adjusters reviewing claims, and a business model where every dollar paid out in claims is a dollar less in profit. Lemonade set out to rebuild this from scratch using artificial intelligence.</p>
+  <p>Lemonade, Inc. (NYSE: LMND) was founded in 2015 by Daniel Schreiber and Shai Wininger with a premise that traditional insurance was broken. Incumbents like State Farm and Allstate had been operating on essentially the same model for decades: human agents selling policies, human adjusters reviewing claims, and the adversarial profit model described above. Lemonade set out to rebuild this from scratch using artificial intelligence and machine learning.</p>
 
   <p>The company went public in July 2020, raising $319 million at a valuation of $1.6 billion. At IPO, it offered renters and homeowners insurance in 28 states. It has since expanded into pet, car, and life insurance and operates in the United States and parts of Europe.</p>
 
   <div class="callout key-fact">
     <strong>What makes Lemonade different from a traditional insurer?</strong>
-    Most insurers use technology to support human decision-makers. Lemonade built AI into the core of the operation: its AI systems handle underwriting, pricing, and claims processing. Humans are in the loop, but the default workflow is machine-driven.
+    Most insurers use technology to support human decision-makers. Lemonade built machine learning into the core of the operation: its ML models handle underwriting, pricing, and claims analysis. Humans are in the loop, but the default workflow is machine-driven.
   </div>
 
   <h3>The Giveback Model</h3>
 
-  <p>Lemonade operates on a flat-fee model. It takes a fixed percentage of premiums (typically 25%) as revenue and uses the rest to pay claims and buy reinsurance. If money remains at the end of a policy period, it goes to a charity the policyholder chose when signing up. This structure is designed to reduce the adversarial dynamic of traditional insurance, where the insurer profits by denying claims.</p>
+  <p>Lemonade designed its business model to break the adversarial dynamic. It takes a fixed percentage of premiums (typically 25%) as revenue and uses the rest to pay claims and buy reinsurance. If money remains at the end of a policy period, it goes to a charity the policyholder chose when signing up.</p>
 
-  <p>The Giveback model is also a behavioral design choice: Lemonade believes customers are less likely to inflate claims when the money they would take goes to a charity they selected rather than to a corporation's bottom line.</p>
+  <p>Under this model, Lemonade's profit does not increase when it denies your claim. The company earns the same flat fee regardless of how much it pays out, and any surplus goes to charity rather than to shareholders. This is a structural attempt to solve the adversarial problem: by removing the insurer's incentive to deny claims, Lemonade argues it can build a relationship with customers based on trust rather than suspicion.</p>
+
+  <p>The Giveback model is also a behavioral design choice. Lemonade believes customers are less likely to inflate claims when the money they would take goes to a charity they selected rather than to a corporation's bottom line.</p>
 </section>
 
-<!-- EXHIBIT 2 -->
-<section class="exhibit" id="exhibit-2">
-  <div class="exhibit-label">Exhibit 2</div>
-  <h2>The Technology: AI Maya and AI Jim</h2>
+<!-- EXHIBIT 3: HOW ML CHANGES INSURANCE -->
+<section class="exhibit" id="exhibit-3">
+  <div class="exhibit-label">Exhibit 3</div>
+  <h2>How Machine Learning Changes Insurance</h2>
 
-  <h3>AI Maya: Underwriting and Policy Generation</h3>
+  <h3>What Is Machine Learning?</h3>
 
-  <p>When a customer applies for a Lemonade policy, they interact with AI Maya, a chatbot that collects information through a conversational interface. Maya asks about the property, the applicant's situation, and desired coverage. Using this information plus external data sources (property records, geographic risk data, claims history databases), Maya generates a quote, typically in about 90 seconds.</p>
+  <p>Traditional software follows rules that programmers write in advance. A traditional underwriting system might say: "If the applicant lives in a flood zone and the building is more than 50 years old, charge a 20% higher premium." A human decided that rule. The computer just executes it.</p>
 
-  <p>For comparison, getting a quote from a traditional insurer often requires a phone call with a human agent, property inspection scheduling, and a multi-day turnaround. Maya handles roughly 98% of policy applications without human intervention.</p>
+  <p>Machine learning works differently. Instead of following pre-written rules, an ML model is given thousands or millions of examples (historical claims data, customer records, fraud cases) and finds its own patterns. The model might discover that claims filed on Monday mornings from certain ZIP codes by customers who purchased policies within the last 30 days have a fraud rate 4x higher than average. No human wrote that rule. The model found it in the data.</p>
 
-  <h3>AI Jim: Claims Processing</h3>
+  <div class="callout key-fact">
+    <strong>The key insight</strong>
+    Traditional insurance relies on a small number of broad rules designed by actuaries (statisticians who specialize in risk). Machine learning can process far more data, find far more subtle patterns, and update its models continuously as new data arrives. The result is not just faster insurance. It is fundamentally more precise risk assessment.
+  </div>
 
-  <p>When a policyholder files a claim, they record a short video on their phone describing what happened. AI Jim processes this claim through several steps:</p>
+  <h3>What Makes Lemonade's Approach Different</h3>
+
+  <p>Every major insurer now uses some form of data analytics. What sets Lemonade apart is that its entire operation was designed around ML from the start. The company collects richer data than traditional insurers (conversational text, video, behavioral signals from how users interact with the app) and feeds it into ML models that make or support every major decision. The data collection and the analytics are not separate systems. They are one integrated package.</p>
+
+  <h3>AI Maya: Data Collection + ML Underwriting</h3>
+
+  <p>When a customer applies for a Lemonade policy, they interact with AI Maya, a chatbot that collects information through a conversational interface. Maya asks about the property, the applicant's situation, and desired coverage. But Maya is not just a form with a friendly face. The conversational format collects data that a traditional paper application would miss: how quickly someone responds, what additional details they volunteer, what questions they ask.</p>
+
+  <p>This conversational data, combined with external sources (property records, geographic risk data, claims history databases), feeds into ML models that generate a price. Traditional underwriting might use 10-20 variables. Lemonade's models can draw on hundreds. Maya generates a quote in about 90 seconds. Getting a quote from a traditional insurer often requires a phone call with a human agent, property inspection scheduling, and a multi-day turnaround. Maya handles roughly 98% of policy applications without human intervention.</p>
+
+  <h3>AI Jim: Data Collection + ML Claims Analysis</h3>
+
+  <p>When a policyholder files a claim, they record a short video on their phone describing what happened. This is Jim's data collection interface. But the intelligence behind Jim is a set of ML models that analyze the claim across several dimensions:</p>
 
   <ol>
     <li><strong>Information extraction:</strong> Natural language processing analyzes the video to identify what happened, what was damaged or lost, and the claimed value.</li>
-    <li><strong>Cross-referencing:</strong> The system checks the claim against the policy terms, the claimant's history, and patterns in Lemonade's claims database.</li>
-    <li><strong>Fraud signals:</strong> Machine learning models flag claims that match known fraud patterns (e.g., claims filed shortly after policy purchase, inconsistencies between the video narrative and policy details, claims from addresses with elevated fraud rates).</li>
-    <li><strong>Decision:</strong> If the claim passes all checks, AI Jim approves it and initiates payment. If it flags any concerns, the claim is routed to a human reviewer.</li>
+    <li><strong>Cross-referencing:</strong> ML models check the claim against the policy terms, the claimant's history, and patterns across Lemonade's entire claims database.</li>
+    <li><strong>Pattern detection:</strong> Models trained on historical fraud cases flag claims that match known patterns (claims filed shortly after policy purchase, inconsistencies between the narrative and policy details, claims from addresses with elevated fraud rates). These are patterns the models found in the data, not rules that humans pre-programmed.</li>
+    <li><strong>Decision:</strong> If the claim passes all checks, Jim approves it and initiates payment. If the models flag any concerns, the claim is routed to a human reviewer.</li>
   </ol>
 
   <div class="callout key-fact">
-    <strong>Speed and scale</strong>
-    Approximately 30% of Lemonade's claims are processed end-to-end by AI Jim with no human involvement. The fastest claims have been approved and paid in as little as 3 seconds. The remaining 70% are escalated to human adjusters for further review.
+    <strong>Speed, scale, and learning</strong>
+    Approximately 30% of Lemonade's claims are processed end-to-end by AI Jim with no human involvement. The fastest claims have been approved and paid in as little as 3 seconds. The remaining 70% are escalated to human adjusters for further review. Critically, every claim Jim processes (whether approved or escalated) generates training data that makes the ML models more accurate over time. The system learns from its own operations.
   </div>
 
   <h3>The Human-in-the-Loop</h3>
 
   <p>Lemonade emphasizes that AI Jim does not deny claims. The system either approves a claim or escalates it to a human. This is a deliberate design choice: the cost of a false approval (paying a fraudulent claim) is financial, while the cost of an incorrect denial is reputational and legal. By keeping denial authority with humans, Lemonade limits its exposure to algorithmic bias lawsuits while still capturing efficiency gains on the approval side.</p>
+
+  <h3>Why This Matters</h3>
+
+  <p>The traditional insurance model is human-driven at every step: a human agent sells the policy, a human underwriter prices it, a human adjuster evaluates the claim. Lemonade replaces each of these humans with an ML model that processes more data, finds more patterns, and works faster. The result is not just automation (doing the same thing with fewer people). It is a qualitatively different approach to assessing risk, one that discovers relationships in data that human actuaries would never find on their own.</p>
+
+  <p>The question this case asks you to evaluate is whether that approach actually works: whether the gains in speed and precision outweigh the new risks that come with letting algorithms make consequential financial decisions.</p>
 </section>
 
-<!-- EXHIBIT 3 -->
-<section class="exhibit" id="exhibit-3">
-  <div class="exhibit-label">Exhibit 3</div>
+<!-- EXHIBIT 4: THE NUMBERS -->
+<section class="exhibit" id="exhibit-4">
+  <div class="exhibit-label">Exhibit 4</div>
   <h2>The Numbers: Financial Performance</h2>
+
+  <p>Click any highlighted term below to see its definition.</p>
 
   <div class="table-wrapper">
     <table>
@@ -332,27 +451,37 @@
         <th>Industry Average</th>
       </tr>
       <tr>
-        <td>Gross Loss Ratio</td>
-        <td>73% (TTM); 63% in Q4</td>
-        <td>65-75% (P&C industry)</td>
+        <td>
+          <details class="def"><summary>Gross Loss Ratio</summary><span class="def-body">The percentage of premium revenue spent on paying claims. If an insurer collects $100 in premiums and pays $73 in claims, the loss ratio is 73%. A lower number means fewer claims relative to premiums collected. This is the single most important measure of whether an insurer is pricing its policies correctly.</span></details>
+        </td>
+        <td>73% (trailing 12 months); 63% in Q4</td>
+        <td>65-75% (P&amp;C industry)</td>
       </tr>
       <tr>
-        <td>Expense Ratio</td>
+        <td>
+          <details class="def"><summary>Expense Ratio</summary><span class="def-body">The percentage of premium revenue spent on operating costs: salaries, technology, marketing, and administration. Everything that is not a claim payout. For Lemonade, this includes the engineering team building its ML models, cloud computing costs, and customer acquisition spending.</span></details>
+        </td>
         <td>~33%</td>
         <td>25-30%</td>
       </tr>
       <tr>
-        <td>Combined Ratio</td>
+        <td>
+          <details class="def"><summary>Combined Ratio</summary><span class="def-body">Loss ratio + expense ratio. This is the bottom line for an insurance operation. If the combined ratio is under 100%, the insurer makes an underwriting profit (collects more in premiums than it spends on claims and expenses). Above 100% means it is losing money on its core insurance business. A combined ratio of 106% means Lemonade spends $1.06 for every $1.00 it collects.</span></details>
+        </td>
         <td>~106%</td>
         <td>96.6% (2024 industry)</td>
       </tr>
       <tr>
-        <td>Gross Earned Premium</td>
+        <td>
+          <details class="def"><summary>Gross Earned Premium</summary><span class="def-body">The total dollar amount of premiums Lemonade has earned (not just collected) over a period. "Earned" means the portion of premiums corresponding to coverage already provided. If you pay $120 for a year of coverage and 6 months have passed, $60 is earned premium. This measures the scale of the insurance business.</span></details>
+        </td>
         <td>~$530M (annualized)</td>
         <td>Varies by insurer</td>
       </tr>
       <tr>
-        <td>Net Loss</td>
+        <td>
+          <details class="def"><summary>Net Loss</summary><span class="def-body">The company's overall loss after all revenues and expenses, including investment income and non-insurance costs. A company can have an underwriting loss (combined ratio above 100%) but still be financially viable if it is growing quickly and has investment income or capital reserves.</span></details>
+        </td>
         <td>$30M (Q4 2024)</td>
         <td>N/A</td>
       </tr>
@@ -372,50 +501,58 @@
         <td>30-90 days typical</td>
       </tr>
     </table>
-    <div class="table-note">Sources: Lemonade Q4 2024 shareholder letter, Insurance Journal, industry benchmarks. Combined ratio = loss ratio + expense ratio; a combined ratio above 100% means the insurer pays out more in losses and expenses than it collects in premiums.</div>
+    <div class="table-note">Sources: Lemonade Q4 2024 shareholder letter, Insurance Journal, industry benchmarks.</div>
   </div>
 
   <div class="callout warning">
     <strong>Notice something?</strong>
-    Lemonade's loss ratio has been improving rapidly (from 85% in 2023 to 73% in 2024), but its combined ratio still exceeds 100%. The company has never posted a full-year underwriting profit. Its expense ratio is higher than the industry average, largely due to technology investment and customer acquisition costs. The AI-first model is fast, but it is not yet cheap.
+    Lemonade's loss ratio has been improving rapidly (from 85% in 2023 to 73% in 2024), but its combined ratio still exceeds 100%. The company has never posted a full-year underwriting profit. Its expense ratio is higher than the industry average, largely due to technology investment and customer acquisition costs. The ML-first model is fast, but it is not yet cheap.
   </div>
 
   <h3>Where Is Lemonade Making Money?</h3>
 
-  <p>As of late 2024, Lemonade reported its first quarters of positive free cash flow. The path to profitability runs through two levers: improving the loss ratio (better underwriting accuracy, less fraud) and growing premium volume (spreading fixed technology costs over more policies). Both levers depend directly on AI performance getting better over time.</p>
+  <p>As of late 2024, Lemonade reported its first quarters of positive free cash flow. The path to profitability runs through two levers: improving the loss ratio (better underwriting accuracy, less fraud) and growing premium volume (spreading fixed technology costs over more policies). Both levers depend directly on ML model performance getting better over time.</p>
 </section>
 
-<!-- EXHIBIT 4 -->
-<section class="exhibit" id="exhibit-4">
-  <div class="exhibit-label">Exhibit 4</div>
-  <h2>The Controversy: Non-Verbal Cues</h2>
-
-  <p>In May 2021, Lemonade published a thread on its corporate Twitter account describing how AI Jim works. One tweet stated that the system uses "non-verbal cues" from the videos customers submit to help detect fraud. The implication: Lemonade's AI was analyzing facial expressions, tone of voice, or body language to assess whether a claimant was being truthful.</p>
-
-  <div class="callout controversy">
-    <strong>The backlash was immediate.</strong>
-    Consumer advocates pointed out that analyzing "non-verbal cues" for honesty is a form of automated lie detection, a technology with no scientific basis. Computer science researchers noted that facial expression analysis systems perform differently across racial groups, raising discrimination concerns. One Princeton professor responded: "As an educator who collects examples of AI snake oil to alert students to all the harmful tech that's out there, I thank you for your outstanding service."
-  </div>
-
-  <h3>Lemonade's Response</h3>
-
-  <p>Lemonade deleted the tweets and published a blog post clarifying that it "does not use, and we're not trying to build, AI that uses physical or personal features to deny claims." The company said the term "non-verbal cues" was a poor description of the facial recognition technology it uses strictly to verify identity (flagging claims submitted by the same person under different identities), not to assess honesty.</p>
-
-  <h3>Legal Consequences</h3>
-
-  <p>In August 2021, a class action lawsuit was filed in the Southern District of New York alleging that Lemonade violated New York law by collecting, storing, and analyzing biometric data (facial geometry from claim videos) without customers' informed consent. Regardless of whether Lemonade was actually using facial analysis for fraud scoring, the fact that it collected biometric data at all triggered legal liability under emerging biometric privacy laws.</p>
-
-  <h3>The Underlying Question</h3>
-
-  <p>Even if Lemonade's AI only uses facial recognition for identity verification and not honesty assessment, the episode reveals a fundamental tension in AI-powered financial services: the same technology that makes the system faster and more efficient also collects data that can be used in ways customers did not anticipate or consent to. The line between "fraud detection" and "surveillance" depends on how the data is used, and that use can change as models are updated.</p>
-</section>
-
-<!-- EXHIBIT 5 -->
+<!-- EXHIBIT 5: THE RISKS -->
 <section class="exhibit" id="exhibit-5">
   <div class="exhibit-label">Exhibit 5</div>
+  <h2>The Risks: When Algorithms Make Decisions</h2>
+
+  <p>Machine learning gives Lemonade speed and precision, but it also introduces risks that do not exist in a human-driven model. This exhibit covers three categories: data risk, model risk, and trust risk.</p>
+
+  <h3>Data Risk: What the Models See</h3>
+
+  <p>ML models are only as good as their training data. If Lemonade's historical claims data contains biases (for example, if past human adjusters scrutinized claims from certain neighborhoods more aggressively), the ML model will learn to replicate those biases. The model is not making a judgment about race or income. It is finding a statistical pattern. But the effect on the customer is the same: their claim gets flagged more often, not because of what happened to them, but because of where they live or who they are.</p>
+
+  <p>This is not hypothetical. Research from the Brookings Institution has documented that AI systems in financial services can encode and amplify biases present in their training data, even when protected characteristics like race are not explicitly included as variables. Geographic, behavioral, and economic data often serve as proxies.</p>
+
+  <h3>Model Risk: The Black Box Problem</h3>
+
+  <p>When a human adjuster denies a claim, you can ask why. The adjuster can explain their reasoning, and a supervisor can review it. When an ML model flags a claim as suspicious, the explanation is often opaque. The model identified a statistical pattern, but describing that pattern in terms a customer (or a regulator) can understand is a known challenge in machine learning, sometimes called the "explainability problem."</p>
+
+  <p>Lemonade's design mitigates this somewhat by having AI Jim only approve or escalate, never deny. But the escalation itself can harm customers: a legitimate claim that gets flagged for human review takes longer to resolve, and the customer may feel they are being treated as a fraud suspect.</p>
+
+  <h3>Trust Risk: The Facial Recognition Episode</h3>
+
+  <p>In May 2021, Lemonade published a thread on its corporate Twitter account describing how AI Jim works. One tweet stated that the system uses "non-verbal cues" from customer videos to help detect fraud, implying that Lemonade's AI analyzed facial expressions or body language to assess truthfulness.</p>
+
+  <p>The backlash was swift. Consumer advocates pointed out that analyzing non-verbal cues for honesty is a form of automated lie detection with no scientific basis. Researchers noted that facial expression analysis systems perform differently across racial groups. Lemonade deleted the tweets and clarified that it uses facial recognition only for identity verification (detecting whether the same person files claims under different identities), not for honesty assessment.</p>
+
+  <p>A class action lawsuit followed, alleging that Lemonade collected biometric data from claim videos without customers' informed consent. Regardless of how the data was actually used, the fact that it was collected at all triggered legal liability under emerging biometric privacy laws.</p>
+
+  <div class="callout warning">
+    <strong>The underlying lesson</strong>
+    The episode illustrates a broader risk in ML-driven financial services. The same technology that makes the system faster and more precise also collects data that can be used in ways customers did not anticipate or consent to. The line between "fraud detection" and "surveillance" depends on how the data is used, and that use can change as models are updated. Even if the current model is benign, the data infrastructure enables future applications that may not be.
+  </div>
+</section>
+
+<!-- EXHIBIT 6: DATA FOR ANALYSIS -->
+<section class="exhibit" id="exhibit-6">
+  <div class="exhibit-label">Exhibit 6</div>
   <h2>Data for Your Analysis</h2>
 
-  <p>Use the following figures to build your quantitative impact model. All values are estimates based on public filings and industry benchmarks, simplified for analysis.</p>
+  <p>Use the following figures to build your quantitative impact model. All values are estimates based on public filings and industry benchmarks, simplified for analysis. Click any highlighted term to see its definition.</p>
 
   <div class="table-wrapper">
     <table>
@@ -450,27 +587,37 @@
         <td>Industry average for adjuster review</td>
       </tr>
       <tr>
-        <td>Average claim payout</td>
+        <td>
+          <details class="def"><summary>Average claim payout</summary><span class="def-body">The average dollar amount Lemonade pays out per approved claim, blended across all product lines (renters, pet, homeowners, auto). Individual payouts vary widely: a stolen bicycle might be $500 while a house fire could be $100,000+.</span></details>
+        </td>
         <td>$3,200</td>
         <td>Lemonade blended average across products</td>
       </tr>
       <tr>
-        <td>Estimated fraud rate (industry)</td>
+        <td>
+          <details class="def"><summary>Estimated fraud rate</summary><span class="def-body">The percentage of all claims that are fraudulent (the claimant is lying or exaggerating). Insurance fraud costs the U.S. industry over $80 billion per year. Common types include inflating the value of stolen items, staging incidents, or filing claims for damage that happened before the policy started.</span></details>
+        </td>
         <td>5-10% of claims</td>
         <td>Coalition Against Insurance Fraud</td>
       </tr>
       <tr>
-        <td>False positive rate (legitimate claims flagged)</td>
+        <td>
+          <details class="def"><summary>False positive rate</summary><span class="def-body">The percentage of legitimate claims that the ML model incorrectly flags as suspicious. These customers did nothing wrong, but their claim matches a statistical pattern associated with fraud. Their claim gets escalated to a human reviewer, causing delays and frustration. A high false positive rate means the system is too aggressive and is harassing honest customers.</span></details>
+        </td>
         <td>~8%</td>
         <td>Estimate for ML fraud detection systems</td>
       </tr>
       <tr>
-        <td>Customer lifetime value</td>
+        <td>
+          <details class="def"><summary>Customer lifetime value</summary><span class="def-body">The total revenue Lemonade expects to earn from a single customer over their entire relationship. If a customer pays $15/month and stays for about 4.5 years on average, their lifetime value is roughly $800. Losing a customer early (through churn) means losing all the future premium payments they would have made.</span></details>
+        </td>
         <td>~$800</td>
         <td>Estimated from avg. premium and retention rate</td>
       </tr>
       <tr>
-        <td>Churn rate from delayed claim</td>
+        <td>
+          <details class="def"><summary>Churn rate from delayed claim</summary><span class="def-body">The percentage of customers who cancel their policy after a negative claims experience. When AI Jim flags a legitimate claim and escalates it to a human, the resulting delay and additional scrutiny make some customers leave for another insurer. This is the business cost of false positives.</span></details>
+        </td>
         <td>~15%</td>
         <td>Industry research on claims satisfaction</td>
       </tr>
@@ -485,22 +632,22 @@
   <ol>
     <li><strong>Processing cost savings:</strong> What does Lemonade save by having AI Jim handle 30% of claims versus processing all claims with humans?</li>
     <li><strong>False positive cost:</strong> When AI Jim flags a legitimate claim as suspicious and escalates it, the customer experiences a delay. Some of those customers will leave. What is the annual cost of this churn?</li>
-    <li><strong>False negative cost:</strong> When AI Jim approves a fraudulent claim, Lemonade pays out money it shouldn't have. Given the fraud rate, what is the estimated annual cost of fraud that slips through?</li>
+    <li><strong>False negative cost:</strong> When AI Jim approves a fraudulent claim, Lemonade pays out money it should not have. Given the fraud rate, what is the estimated annual cost of fraud that slips through?</li>
     <li><strong>Scenario analysis:</strong> What happens if AI Jim's false positive rate doubles (from 8% to 16%)? What if it halves (to 4%)? At what false positive rate do the churn costs outweigh the processing savings?</li>
   </ol>
 
   <div class="callout">
     <strong>Keep it simple.</strong>
-    This is a 400-level finance course, not an actuarial exam. A clear spreadsheet with labeled inputs, a few calculated outputs, and 2-3 sentences interpreting the results is sufficient. The goal is to show you can quantify AI's financial impact, not to build a production model.
+    This is a 400-level finance course, not an actuarial exam. A clear spreadsheet with labeled inputs, a few calculated outputs, and 2-3 sentences interpreting the results is sufficient. The goal is to show you can quantify ML's financial impact, not to build a production model.
   </div>
 </section>
 
 <footer class="case-footer">
-  <p><strong>Further Reading</strong></p>
+  <p><strong>Further Reading (Optional)</strong></p>
   <ul>
     <li><a href="https://www.brookings.edu/articles/recommendations-for-responsible-use-of-ai-in-financial-services/" target="_blank" rel="noopener">Recommendations for Responsible Use of AI in Financial Services</a> (Brookings Institution)</li>
     <li><a href="https://actuary.org/article/unmasking-hidden-bias/" target="_blank" rel="noopener">Unmasking Hidden Bias</a> (American Academy of Actuaries)</li>
-    <li><a href="https://fortune.com/2021/05/26/lemonade-insurance-ai-face-scanning-fraud/" target="_blank" rel="noopener">Insurance Firm Lemonade Denies Claims It Uses A.I. to Scan Customer Faces for Hints of Fraud</a> (Fortune)</li>
+    <li><a href="https://fortune.com/2021/05/26/lemonade-insurance-ai-face-scanning-fraud/" target="_blank" rel="noopener">Insurance Firm Lemonade Denies Claims It Uses A.I. to Scan Customer Faces</a> (Fortune)</li>
   </ul>
   <p style="margin-top: 1rem;">FINAN VIII: Future of Finance &middot; Rize Education</p>
 </footer>

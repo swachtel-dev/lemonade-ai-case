@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study: AI at Lemonade Insurance</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --accent-light: #eff6ff;
+    --border: #e5e7eb;
+    --yellow: #fef3c7;
+    --yellow-border: #f59e0b;
+    --red-light: #fef2f2;
+    --red-border: #ef4444;
+    --green-light: #f0fdf4;
+    --green-border: #22c55e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 17px;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* Header */
+  .case-header {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 2.5rem;
+  }
+
+  .case-header .label {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .case-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+  }
+
+  .case-header .subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  /* Navigation */
+  nav {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  nav .nav-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  nav ol {
+    list-style: none;
+    counter-reset: nav-counter;
+  }
+
+  nav ol li {
+    counter-increment: nav-counter;
+    margin-bottom: 0.25rem;
+  }
+
+  nav ol li a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  nav ol li a::before {
+    content: counter(nav-counter) ". ";
+    font-weight: 600;
+  }
+
+  nav ol li a:hover { text-decoration: underline; }
+
+  /* Exhibits */
+  .exhibit {
+    margin-bottom: 3rem;
+    scroll-margin-top: 1rem;
+  }
+
+  .exhibit-label {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  p { margin-bottom: 1rem; }
+
+  /* Callout boxes */
+  .callout {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-light);
+    padding: 1rem 1.25rem;
+    border-radius: 0 6px 6px 0;
+    margin: 1.25rem 0;
+    font-size: 0.95rem;
+  }
+
+  .callout.warning {
+    border-left-color: var(--yellow-border);
+    background: var(--yellow);
+  }
+
+  .callout.controversy {
+    border-left-color: var(--red-border);
+    background: var(--red-light);
+  }
+
+  .callout.key-fact {
+    border-left-color: var(--green-border);
+    background: var(--green-light);
+  }
+
+  .callout strong { display: block; margin-bottom: 0.25rem; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0;
+    font-size: 0.92rem;
+  }
+
+  th, td {
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    background: var(--accent-light);
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+
+  td { vertical-align: top; }
+
+  tr:last-child td { border-bottom: none; }
+
+  .table-wrapper {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 1.25rem 0;
+  }
+
+  .table-wrapper table { margin: 0; }
+
+  .table-note {
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding: 0.5rem 0.8rem;
+    border-top: 1px solid var(--border);
+    font-style: italic;
+  }
+
+  /* Lists */
+  ul, ol {
+    margin: 0.75rem 0 1rem 1.5rem;
+  }
+
+  li { margin-bottom: 0.35rem; }
+
+  /* Separator */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  /* Footer */
+  .case-footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .case-footer a { color: var(--accent); }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .case-header h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.25rem; }
+    .container { padding: 1.25rem 1rem 3rem; }
+    th, td { padding: 0.5rem 0.6rem; font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header class="case-header">
+  <div class="label">FINAN VIII &middot; Unit 2 Case Study</div>
+  <h1>AI at Lemonade Insurance</h1>
+  <p class="subtitle">How an AI-first insurer is reshaping claims, underwriting, and the question of what machines should decide</p>
+</header>
+
+<nav>
+  <div class="nav-label">Exhibits</div>
+  <ol>
+    <li><a href="#exhibit-1">The Company: An AI-First Insurer</a></li>
+    <li><a href="#exhibit-2">The Technology: AI Maya and AI Jim</a></li>
+    <li><a href="#exhibit-3">The Numbers: Financial Performance</a></li>
+    <li><a href="#exhibit-4">The Controversy: Non-Verbal Cues</a></li>
+    <li><a href="#exhibit-5">Data for Your Analysis</a></li>
+  </ol>
+</nav>
+
+<!-- EXHIBIT 1 -->
+<section class="exhibit" id="exhibit-1">
+  <div class="exhibit-label">Exhibit 1</div>
+  <h2>The Company: An AI-First Insurer</h2>
+
+  <p>Lemonade, Inc. (NYSE: LMND) was founded in 2015 by Daniel Schreiber and Shai Wininger with a premise that traditional insurance was broken. Incumbents like State Farm and Allstate had been operating on essentially the same model for decades: human agents selling policies, human adjusters reviewing claims, and a business model where every dollar paid out in claims is a dollar less in profit. Lemonade set out to rebuild this from scratch using artificial intelligence.</p>
+
+  <p>The company went public in July 2020, raising $319 million at a valuation of $1.6 billion. At IPO, it offered renters and homeowners insurance in 28 states. It has since expanded into pet, car, and life insurance and operates in the United States and parts of Europe.</p>
+
+  <div class="callout key-fact">
+    <strong>What makes Lemonade different from a traditional insurer?</strong>
+    Most insurers use technology to support human decision-makers. Lemonade built AI into the core of the operation: its AI systems handle underwriting, pricing, and claims processing. Humans are in the loop, but the default workflow is machine-driven.
+  </div>
+
+  <h3>The Giveback Model</h3>
+
+  <p>Lemonade operates on a flat-fee model. It takes a fixed percentage of premiums (typically 25%) as revenue and uses the rest to pay claims and buy reinsurance. If money remains at the end of a policy period, it goes to a charity the policyholder chose when signing up. This structure is designed to reduce the adversarial dynamic of traditional insurance, where the insurer profits by denying claims.</p>
+
+  <p>The Giveback model is also a behavioral design choice: Lemonade believes customers are less likely to inflate claims when the money they would take goes to a charity they selected rather than to a corporation's bottom line.</p>
+</section>
+
+<!-- EXHIBIT 2 -->
+<section class="exhibit" id="exhibit-2">
+  <div class="exhibit-label">Exhibit 2</div>
+  <h2>The Technology: AI Maya and AI Jim</h2>
+
+  <h3>AI Maya: Underwriting and Policy Generation</h3>
+
+  <p>When a customer applies for a Lemonade policy, they interact with AI Maya, a chatbot that collects information through a conversational interface. Maya asks about the property, the applicant's situation, and desired coverage. Using this information plus external data sources (property records, geographic risk data, claims history databases), Maya generates a quote, typically in about 90 seconds.</p>
+
+  <p>For comparison, getting a quote from a traditional insurer often requires a phone call with a human agent, property inspection scheduling, and a multi-day turnaround. Maya handles roughly 98% of policy applications without human intervention.</p>
+
+  <h3>AI Jim: Claims Processing</h3>
+
+  <p>When a policyholder files a claim, they record a short video on their phone describing what happened. AI Jim processes this claim through several steps:</p>
+
+  <ol>
+    <li><strong>Information extraction:</strong> Natural language processing analyzes the video to identify what happened, what was damaged or lost, and the claimed value.</li>
+    <li><strong>Cross-referencing:</strong> The system checks the claim against the policy terms, the claimant's history, and patterns in Lemonade's claims database.</li>
+    <li><strong>Fraud signals:</strong> Machine learning models flag claims that match known fraud patterns (e.g., claims filed shortly after policy purchase, inconsistencies between the video narrative and policy details, claims from addresses with elevated fraud rates).</li>
+    <li><strong>Decision:</strong> If the claim passes all checks, AI Jim approves it and initiates payment. If it flags any concerns, the claim is routed to a human reviewer.</li>
+  </ol>
+
+  <div class="callout key-fact">
+    <strong>Speed and scale</strong>
+    Approximately 30% of Lemonade's claims are processed end-to-end by AI Jim with no human involvement. The fastest claims have been approved and paid in as little as 3 seconds. The remaining 70% are escalated to human adjusters for further review.
+  </div>
+
+  <h3>The Human-in-the-Loop</h3>
+
+  <p>Lemonade emphasizes that AI Jim does not deny claims. The system either approves a claim or escalates it to a human. This is a deliberate design choice: the cost of a false approval (paying a fraudulent claim) is financial, while the cost of an incorrect denial is reputational and legal. By keeping denial authority with humans, Lemonade limits its exposure to algorithmic bias lawsuits while still capturing efficiency gains on the approval side.</p>
+</section>
+
+<!-- EXHIBIT 3 -->
+<section class="exhibit" id="exhibit-3">
+  <div class="exhibit-label">Exhibit 3</div>
+  <h2>The Numbers: Financial Performance</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <tr>
+        <th>Metric</th>
+        <th>Lemonade (2024)</th>
+        <th>Industry Average</th>
+      </tr>
+      <tr>
+        <td>Gross Loss Ratio</td>
+        <td>73% (TTM); 63% in Q4</td>
+        <td>65-75% (P&C industry)</td>
+      </tr>
+      <tr>
+        <td>Expense Ratio</td>
+        <td>~33%</td>
+        <td>25-30%</td>
+      </tr>
+      <tr>
+        <td>Combined Ratio</td>
+        <td>~106%</td>
+        <td>96.6% (2024 industry)</td>
+      </tr>
+      <tr>
+        <td>Gross Earned Premium</td>
+        <td>~$530M (annualized)</td>
+        <td>Varies by insurer</td>
+      </tr>
+      <tr>
+        <td>Net Loss</td>
+        <td>$30M (Q4 2024)</td>
+        <td>N/A</td>
+      </tr>
+      <tr>
+        <td>Claims Processed by AI</td>
+        <td>~30% (no human touch)</td>
+        <td>&lt;5% (most insurers)</td>
+      </tr>
+      <tr>
+        <td>Average Quote Time</td>
+        <td>~90 seconds</td>
+        <td>Days to weeks</td>
+      </tr>
+      <tr>
+        <td>Fastest Claim Payout</td>
+        <td>3 seconds</td>
+        <td>30-90 days typical</td>
+      </tr>
+    </table>
+    <div class="table-note">Sources: Lemonade Q4 2024 shareholder letter, Insurance Journal, industry benchmarks. Combined ratio = loss ratio + expense ratio; a combined ratio above 100% means the insurer pays out more in losses and expenses than it collects in premiums.</div>
+  </div>
+
+  <div class="callout warning">
+    <strong>Notice something?</strong>
+    Lemonade's loss ratio has been improving rapidly (from 85% in 2023 to 73% in 2024), but its combined ratio still exceeds 100%. The company has never posted a full-year underwriting profit. Its expense ratio is higher than the industry average, largely due to technology investment and customer acquisition costs. The AI-first model is fast, but it is not yet cheap.
+  </div>
+
+  <h3>Where Is Lemonade Making Money?</h3>
+
+  <p>As of late 2024, Lemonade reported its first quarters of positive free cash flow. The path to profitability runs through two levers: improving the loss ratio (better underwriting accuracy, less fraud) and growing premium volume (spreading fixed technology costs over more policies). Both levers depend directly on AI performance getting better over time.</p>
+</section>
+
+<!-- EXHIBIT 4 -->
+<section class="exhibit" id="exhibit-4">
+  <div class="exhibit-label">Exhibit 4</div>
+  <h2>The Controversy: Non-Verbal Cues</h2>
+
+  <p>In May 2021, Lemonade published a thread on its corporate Twitter account describing how AI Jim works. One tweet stated that the system uses "non-verbal cues" from the videos customers submit to help detect fraud. The implication: Lemonade's AI was analyzing facial expressions, tone of voice, or body language to assess whether a claimant was being truthful.</p>
+
+  <div class="callout controversy">
+    <strong>The backlash was immediate.</strong>
+    Consumer advocates pointed out that analyzing "non-verbal cues" for honesty is a form of automated lie detection, a technology with no scientific basis. Computer science researchers noted that facial expression analysis systems perform differently across racial groups, raising discrimination concerns. One Princeton professor responded: "As an educator who collects examples of AI snake oil to alert students to all the harmful tech that's out there, I thank you for your outstanding service."
+  </div>
+
+  <h3>Lemonade's Response</h3>
+
+  <p>Lemonade deleted the tweets and published a blog post clarifying that it "does not use, and we're not trying to build, AI that uses physical or personal features to deny claims." The company said the term "non-verbal cues" was a poor description of the facial recognition technology it uses strictly to verify identity (flagging claims submitted by the same person under different identities), not to assess honesty.</p>
+
+  <h3>Legal Consequences</h3>
+
+  <p>In August 2021, a class action lawsuit was filed in the Southern District of New York alleging that Lemonade violated New York law by collecting, storing, and analyzing biometric data (facial geometry from claim videos) without customers' informed consent. Regardless of whether Lemonade was actually using facial analysis for fraud scoring, the fact that it collected biometric data at all triggered legal liability under emerging biometric privacy laws.</p>
+
+  <h3>The Underlying Question</h3>
+
+  <p>Even if Lemonade's AI only uses facial recognition for identity verification and not honesty assessment, the episode reveals a fundamental tension in AI-powered financial services: the same technology that makes the system faster and more efficient also collects data that can be used in ways customers did not anticipate or consent to. The line between "fraud detection" and "surveillance" depends on how the data is used, and that use can change as models are updated.</p>
+</section>
+
+<!-- EXHIBIT 5 -->
+<section class="exhibit" id="exhibit-5">
+  <div class="exhibit-label">Exhibit 5</div>
+  <h2>Data for Your Analysis</h2>
+
+  <p>Use the following figures to build your quantitative impact model. All values are estimates based on public filings and industry benchmarks, simplified for analysis.</p>
+
+  <div class="table-wrapper">
+    <table>
+      <tr>
+        <th>Parameter</th>
+        <th>Value</th>
+        <th>Source / Basis</th>
+      </tr>
+      <tr>
+        <td>Annual claims filed (Lemonade)</td>
+        <td>~120,000</td>
+        <td>Estimated from premium volume and product mix</td>
+      </tr>
+      <tr>
+        <td>Claims processed by AI Jim (no human)</td>
+        <td>30%</td>
+        <td>Lemonade disclosures</td>
+      </tr>
+      <tr>
+        <td>Claims escalated to human reviewer</td>
+        <td>70%</td>
+        <td>Remainder</td>
+      </tr>
+      <tr>
+        <td>Cost per claim: AI-only processing</td>
+        <td>~$15</td>
+        <td>Infrastructure cost estimate</td>
+      </tr>
+      <tr>
+        <td>Cost per claim: human processing</td>
+        <td>~$150</td>
+        <td>Industry average for adjuster review</td>
+      </tr>
+      <tr>
+        <td>Average claim payout</td>
+        <td>$3,200</td>
+        <td>Lemonade blended average across products</td>
+      </tr>
+      <tr>
+        <td>Estimated fraud rate (industry)</td>
+        <td>5-10% of claims</td>
+        <td>Coalition Against Insurance Fraud</td>
+      </tr>
+      <tr>
+        <td>False positive rate (legitimate claims flagged)</td>
+        <td>~8%</td>
+        <td>Estimate for ML fraud detection systems</td>
+      </tr>
+      <tr>
+        <td>Customer lifetime value</td>
+        <td>~$800</td>
+        <td>Estimated from avg. premium and retention rate</td>
+      </tr>
+      <tr>
+        <td>Churn rate from delayed claim</td>
+        <td>~15%</td>
+        <td>Industry research on claims satisfaction</td>
+      </tr>
+    </table>
+    <div class="table-note">These figures are simplified for educational purposes. In practice, values vary by product line (renters vs. pet vs. auto), geography, and claim type.</div>
+  </div>
+
+  <h3>What to Model</h3>
+
+  <p>Your quantitative impact model should estimate the net financial effect of AI claims processing. Consider building it around this framework:</p>
+
+  <ol>
+    <li><strong>Processing cost savings:</strong> What does Lemonade save by having AI Jim handle 30% of claims versus processing all claims with humans?</li>
+    <li><strong>False positive cost:</strong> When AI Jim flags a legitimate claim as suspicious and escalates it, the customer experiences a delay. Some of those customers will leave. What is the annual cost of this churn?</li>
+    <li><strong>False negative cost:</strong> When AI Jim approves a fraudulent claim, Lemonade pays out money it shouldn't have. Given the fraud rate, what is the estimated annual cost of fraud that slips through?</li>
+    <li><strong>Scenario analysis:</strong> What happens if AI Jim's false positive rate doubles (from 8% to 16%)? What if it halves (to 4%)? At what false positive rate do the churn costs outweigh the processing savings?</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Keep it simple.</strong>
+    This is a 400-level finance course, not an actuarial exam. A clear spreadsheet with labeled inputs, a few calculated outputs, and 2-3 sentences interpreting the results is sufficient. The goal is to show you can quantify AI's financial impact, not to build a production model.
+  </div>
+</section>
+
+<footer class="case-footer">
+  <p><strong>Further Reading</strong></p>
+  <ul>
+    <li><a href="https://www.brookings.edu/articles/recommendations-for-responsible-use-of-ai-in-financial-services/" target="_blank" rel="noopener">Recommendations for Responsible Use of AI in Financial Services</a> (Brookings Institution)</li>
+    <li><a href="https://actuary.org/article/unmasking-hidden-bias/" target="_blank" rel="noopener">Unmasking Hidden Bias</a> (American Academy of Actuaries)</li>
+    <li><a href="https://fortune.com/2021/05/26/lemonade-insurance-ai-face-scanning-fraud/" target="_blank" rel="noopener">Insurance Firm Lemonade Denies Claims It Uses A.I. to Scan Customer Faces for Hints of Fraud</a> (Fortune)</li>
+  </ul>
+  <p style="margin-top: 1rem;">FINAN VIII: Future of Finance &middot; Rize Education</p>
+</footer>
+
+</div>
+</body>
+</html>
